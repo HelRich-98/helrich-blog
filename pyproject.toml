@@ -1,0 +1,24 @@
+[project]
+name = "monblog"
+version = "0.1.0"
+description = "Un blog personnel où je partage mes projets, mon évolution et les coulisses de ma vie de développeur."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "crispy-bootstrap5>=2026.3",
+    "django>=6.0.4",
+    "django-crispy-forms>=2.6",
+    "django-tailwind>=4.4.2",
+    "djlint>=1.36.4",
+    "pillow>=12.2.0",
+    "python-decouple>=3.8",
+]
+
+[dependency-groups]
+dev = [
+    "django-debug-toolbar>=6.3.0",
+    "django-tailwind[cookiecutter,honcho,reload]>=4.4.2",
+]
+
+[tool.djlint]
+profile="django"

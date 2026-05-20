@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+<!-- prettier-ignore -->
+
+{% block title %}Blog{% endblock %}
+
+<!-- prettier-ignore -->
+
+{% block content %}
+
+{% block hero %}
+  {% include "includes/hero.html" %}
+{% endblock hero %}
+
+<section class="">
+  <div
+    class="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden grid lg:grid-cols-2"
+  >
+    <!-- Image -->
+    <div
+      class="bg-gradient-to-br from-indigo-500 to-purple-600 min-h-[300px] flex items-center justify-center"
+    >
+      <h2 class="text-7xl font-black opacity-20">UI</h2>
+    </div>
+
+    <!-- Content -->
+    <div class="p-10 flex flex-col justify-center">
+      <span class="text-indigo-400 text-sm font-medium">
+        Article à la une
+      </span>
+
+      <h2 class="text-4xl font-bold mt-4 leading-tight">
+        Comment j’ai conçu mon dashboard Budget Tracker avec Tailwind CSS
+      </h2>
+
+      <p class="text-zinc-400 mt-6 leading-relaxed">
+        Dans cet article je montre ma méthode pour construire une interface
+        dashboard moderne avec une hiérarchie visuelle propre, des cartes
+        statistiques et un design responsive.
+      </p>
+
+      <div class="flex items-center gap-4 mt-8">
+        <div class="w-12 h-12 rounded-full bg-zinc-700"></div>
+
+        <div>
+          <p class="font-medium">Helrich BZM</p>
+          <p class="text-sm text-zinc-500">12 Mai 2026 · 6 min</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
