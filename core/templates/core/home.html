@@ -2,17 +2,17 @@
 
 <!-- prettier-ignore -->
 
-{% block title %}Blog{% endblock %}
+{% block title %}Blog{% endblock title %}
 
 <!-- prettier-ignore -->
 
 {% block content %}
 
-{% block hero %}
-  {% include "includes/hero.html" %}
-{% endblock hero %}
+<!-- prettier-ignore -->
 
-<section class="">
+{% include "includes/hero.html" %}
+
+<section class="max-w-7xl mx-auto px-6 pb-20">
   <div
     class="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden grid lg:grid-cols-2"
   >
@@ -50,4 +50,42 @@
     </div>
   </div>
 </section>
-{% endblock %}
+
+<section id="articles" class="max-w-7xl mx-auto px-6 pb-24">
+  <!-- Section Title -->
+  <div class="flex items-center justify-between mb-10">
+    <div>
+      <h2 class="text-3xl font-bold">Derniers articles</h2>
+      <p class="text-zinc-500 mt-2">
+        Mes derniers posts autour du frontend et du design web.
+      </p>
+    </div>
+
+    <!-- Filter -->
+    <button
+      class="hidden md:block px-5 py-2 border border-zinc-700 rounded-xl text-sm hover:border-zinc-500 transition"
+    >
+      Tous les articles
+    </button>
+  </div>
+
+  <!-- Grid -->
+
+  {% if post_list|length > 0 %}
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+    <!-- CARD -->
+
+    {% for post in post_list %}
+    <!-- CARD -->
+    {% include "includes/post_card.html" with post=post %}
+    <!-- CARD -->
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-20">
+    <h3 class="text-2xl font-bold">Aucun article trouvé</h3>
+    <p class="text-zinc-500 mt-4">Il n'y a pas encore d'articles à afficher.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock content %}

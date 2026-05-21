@@ -39,6 +39,7 @@ staticfiles/
 # Supprime cette ligne si tu veux versionner les migrations
 # */migrations/*
 # !*/migrations/__init__.py
+00*_*.py
 
 # =========================
 # Tailwind / Node

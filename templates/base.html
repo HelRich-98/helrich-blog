@@ -7,28 +7,32 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>{% block title %}Accueil{% endblock %} - {{ site_name }}</title>
+    <title>
+      {% block title %}Accueil{% endblock title %} - {{ site_name }}
+    </title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bienvenue sur {{ site_name }}, un blog dédié aux actualités, tutoriels et articles sur le développement web."
+    />
+    <meta
+      name="keywords"
+      content="blog, développement web, tutoriels, actualités, Django, Tailwind"
+    />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     {% tailwind_css %}
   </head>
 
   <body class="bg-zinc-950 text-white">
-    {% include 'includes/navbar.html' %}
+    {% include "includes/navbar.html" %}
 
-    <main class="max-w-7xl mx-auto px-6 pb-20">
-      {% block hero %}{% endblock %}
+    <main>{% block content %}{% endblock content %}</main>
 
-      <div class="px-4 md:px-0 container mx-auto">
-        {% block content %}{% endblock %}
-      </div>
-    </main>
-
-    {% include 'includes/footer.html' %}
+    {% include "includes/footer.html" %}
 
     <script src="{% static 'js/flyonui.js' %}"></script>
 
-    {% block extra_script %} {% endblock %}
+    {% block extra_script %} {% endblock extra_script %}
   </body>
 </html>

@@ -1,0 +1,32 @@
+<article
+  class="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden hover:border-zinc-700 transition group"
+>
+  <img
+    src="{{ post.thumbnail.url }}"
+    alt="{{ post.title }}"
+    class="h-52 w-full object-cover"
+  />
+
+  <div class="p-6">
+    <span class="text-sm text-cyan-400 font-medium">
+      {{ post.category.name }}
+    </span>
+
+    <h3 class="text-2xl font-bold mt-3 group-hover:text-cyan-400 transition">
+      {{ post.title }}
+    </h3>
+
+    <p class="text-zinc-400 mt-4 leading-relaxed">{{ post.excerpt }}</p>
+
+    <div class="flex items-center justify-between mt-8">
+      <span class="text-sm text-zinc-500"> 7 min de lecture </span>
+
+      <a
+        href="{{ post.get_absolute_url }}"
+        class="text-cyan-400 font-medium hover:text-cyan-300"
+      >
+        Lire →
+      </a>
+    </div>
+  </div>
+</article>
